@@ -1,0 +1,70 @@
+-- TABLA: banco
+CREATE TABLE `banco` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `codigo_confirm` varchar(50) NOT NULL,
+  `codigo` int(11) NOT NULL,
+  `iva` decimal(10,2) NOT NULL,
+  `it` decimal(10,2) NOT NULL,
+  `codigo_pago` varchar(50) DEFAULT NULL,
+  `fecha_consulta` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `codigo_confirm` (`codigo_confirm`),
+  KEY `codigo` (`codigo`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+-- TABLA: detalle_transacciones
+CREATE TABLE `detalle_transacciones` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `transaccion_id` int(11) NOT NULL,
+  `codigo` int(11) NOT NULL,
+  `codproducto` int(11) NOT NULL,
+  `descripcion` varchar(255) NOT NULL,
+  `cantidad` int(11) NOT NULL,
+  `monto` decimal(10,2) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `transaccion_id` (`transaccion_id`),
+  KEY `codigo` (`codigo`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+-- TABLA: empresas
+CREATE TABLE `empresas` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+-- INSERTS DE EMPRESAS (tal como los tienes)
+INSERT INTO `empresas` (`id`, `nombre`) VALUES
+(1, 'Tienda de ventas de computadoras'),
+(2, 'Veterinaria'),
+(3, 'Biblioteca de hospital'),
+(4, 'Gestion Academica'),
+(5, 'Cafeteria'),
+(6, 'Concesionaria de autos'),
+(7, 'Supermercado'),
+(8, 'Inventarios de articulos'),
+(9, 'Investigacion personalizada'),
+(10, 'Certificado de Autoescuela'),
+(11, 'Inventario de cafeteria'),
+(12, 'Librería'),
+(13, 'Busco empleo'),
+(14, 'Autoescuela'),
+(15, 'Gestion de espacios');
+
+
+-- TABLA: transacciones
+CREATE TABLE `transacciones` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `codigo` int(11) NOT NULL,
+  `codoperacion` int(11) NOT NULL,
+  `fecha` date NOT NULL,
+  `montototal` decimal(10,2) NOT NULL,
+  `codigo_confirm` varchar(50) NOT NULL,
+  `estado` enum('pendiente','pagado') NOT NULL DEFAULT 'pendiente',
+  PRIMARY KEY (`id`),
+  KEY `codigo` (`codigo`),
+  KEY `codigo_confirm` (`codigo_confirm`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
